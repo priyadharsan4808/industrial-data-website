@@ -8,9 +8,16 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+import plotly.io as pio
 import streamlit as st
 
 from train_model import prepare_industrial_data, read_dataset
+
+pio.templates.default = "plotly_white"
+pio.templates["plotly_white"].layout.paper_bgcolor = "#ffffff"
+pio.templates["plotly_white"].layout.plot_bgcolor = "#ffffff"
+pio.templates["plotly_white"].layout.font = dict(family="DM Sans, Arial, sans-serif", color="#334155")
+pio.templates["plotly_white"].layout.colorway = ["#2563eb", "#12b8c8", "#ef4444", "#7c3aed", "#16a34a"]
 
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "industrial data.csv"
@@ -306,6 +313,17 @@ h1, h2, h3 {
     margin-bottom: 12px;
 }
 
+.section-title {
+    margin: 4px 0 14px;
+    color: #0f172a !important;
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    opacity: 1 !important;
+    text-shadow: none;
+}
+
 /* KPI cards */
 [data-testid="stMetric"] {
     position: relative;
@@ -359,12 +377,10 @@ h1, h2, h3 {
 
 /* Charts, sliders, inputs and containers */
 [data-testid="stPlotlyChart"] {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 6px;
-    box-shadow: 0 8px 24px rgba(38,69,99,.055);
-    transition: box-shadow .25s ease, transform .25s ease;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(15,23,42,.07);
 }
 
 [data-testid="stPlotlyChart"]:hover {
@@ -379,10 +395,25 @@ h1, h2, h3 {
     box-shadow: 0 8px 24px rgba(38,69,99,.055);
 }
 
-[data-baseweb="input"], [data-baseweb="select"] > div,
+[data-baseweb="input"],
+[data-baseweb="select"] > div,
 [data-baseweb="textarea"] {
-    border-radius: 10px !important;
-    border-color: #dfe7f0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+}
+
+[data-baseweb="input"] input,
+[data-baseweb="select"] span,
+[data-baseweb="select"] div,
+[data-baseweb="textarea"] textarea,
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+}
+
+[data-baseweb="popover"] {
+    color: #0f172a !important;
 }
 
 [data-testid="stSlider"] [role="slider"] {
@@ -466,9 +497,19 @@ h1, h2, h3 {
     animation: activeColorFlow 4.5s ease infinite, activeNavPulse .6s ease-out both;
 }
 
-[data-testid="stButton"] button[kind="primary"]:hover {
-    background: var(--blue) !important;
-    border-color: var(--blue) !important;
+[data-testid="stButton"] button[kind="primary"] *,
+[data-testid="baseButton-primary"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+    fill: #ffffff !important;
+}
+
+[data-testid="stButton"] button[kind="primary"] p,
+[data-testid="stButton"] button[kind="primary"] div,
+[data-testid="stButton"] button[kind="primary"] span {
+    font-weight: 800 !important;
+    opacity: 1 !important;
 }
 
 [data-testid="stButton"] button[kind="secondary"] {
@@ -685,25 +726,149 @@ h1, h2, h3 {
     border-color: #a7c4e1;
 }
 
-/* Color animation keyframes */
-@keyframes brandColorFlow {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+/* High-contrast informational text */
+.detail-grid,
+.threshold-row {
+    color: #1e293b;
 }
 
-@keyframes activeColorFlow {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+.detail-card {
+    color: #334155;
 }
 
-@keyframes chipColorFlow {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+.detail-card h4,
+.detail-card h4 * {
+    color: #0f172a !important;
+    font-weight: 800;
 }
 
-@keyframes metricColorFlow {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+.detail-card p,
+.detail-card p * {
+    color: #475569 !important;
+}
+
+.detail-card b,
+.detail-card strong {
+    color: #0f172a !important;
+    font-weight: 800;
+}
+
+.detail-card .detail-icon {
+    color: #1d64f0 !important;
+}
+
+.threshold {
+    color: #334155 !important;
+}
+
+.threshold b,
+.threshold strong {
+    color: inherit !important;
+}
+
+.threshold.low,
+.threshold.low * { color: #166534 !important; }
+.threshold.medium,
+.threshold.medium * { color: #92400e !important; }
+.threshold.high,
+.threshold.high * { color: #991b1b !important; }
+
+/* Correct text contrast by section */
+.hero h1 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 12px rgba(0,0,0,.20);
+}
+
+.hero p {
+    color: #dbeafe !important;
+}
+
+.hero-status {
+    color: #ecfdf5 !important;
+}
+
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3,
+[data-testid="stMain"] h4 {
+    color: #0f172a !important;
+}
+
+.hero h1,
+.hero h1 *,
+.hero p,
+.hero p * {
+    color: #ffffff !important;
+}
+
+.hero p {
+    color: #dbeafe !important;
+}
+
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li {
+    color: #475569;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #64748b !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #0f172a !important;
+}
+
+[data-baseweb="select"],
+[data-baseweb="select"] *,
+[data-baseweb="menu"],
+[data-baseweb="menu"] * {
+    background: #ffffff !important;
+    color: #0f172a !important;
+}
+
+[data-baseweb="input"],
+[data-baseweb="textarea"] {
+    background: #ffffff !important;
+}
+
+.risk-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0 10px;
+    border-radius: 12px;
+    border: 1px solid currentColor;
+    padding: 12px 14px;
+    font-size: 15px;
+}
+
+.risk-status strong {
+    font-size: 18px;
+    color: inherit;
+}
+
+.risk-status span {
+    color: #475569;
+    font-size: 12px;
+}
+
+[data-testid="stSelectbox"],
+[data-testid="stSelectbox"] > div,
+[data-testid="stSelectbox"] [data-baseweb="select"],
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stSelectbox"] [role="combobox"],
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+}
+
+[data-testid="stSelectbox"] svg,
+[data-testid="stSelectbox"] [aria-hidden="true"] {
+    color: #334155 !important;
+    fill: #334155 !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -770,6 +935,22 @@ def gauge(probability: float, category: str):
     return fig
 
 
+def style_chart(fig):
+    fig.update_layout(
+        template="plotly_white",
+        paper_bgcolor="#ffffff",
+        plot_bgcolor="#ffffff",
+        font=dict(family="DM Sans, Arial, sans-serif", color="#334155", size=12),
+        title_font=dict(family="Manrope, Arial, sans-serif", color="#0f172a", size=17),
+        legend=dict(font=dict(color="#334155", size=12), bgcolor="rgba(255,255,255,.92)", bordercolor="#e2e8f0", borderwidth=1),
+        margin=dict(l=58, r=24, t=62, b=52),
+        hoverlabel=dict(bgcolor="#0f172a", bordercolor="#0f172a", font=dict(color="#ffffff", size=12)),
+    )
+    fig.update_xaxes(color="#475569", title_font=dict(color="#334155", size=12), gridcolor="#edf2f7", gridwidth=1, zeroline=False, linecolor="#cbd5e1", tickfont=dict(color="#64748b"), showline=True, mirror=False)
+    fig.update_yaxes(color="#475569", title_font=dict(color="#334155", size=12), gridcolor="#edf2f7", gridwidth=1, zeroline=False, linecolor="#cbd5e1", tickfont=dict(color="#64748b"), showline=False)
+    return fig
+
+
 ensure_model_files()
 data, meta = load_data()
 
@@ -791,7 +972,6 @@ for index, item in enumerate(nav_items):
         type="primary" if is_active else "secondary",
     ):
         st.session_state.top_navigation = item
-        st.rerun()
 
 page = st.session_state.top_navigation
 
@@ -810,7 +990,7 @@ if not meta["real_sensor_columns"]:
     st.markdown('<div class="notice"><b>Dataset notice:</b> The supplied CSV does not contain an industrial sensor schema. The system has generated clearly identified demonstration sensor proxies and a derived stress-based historical target. Replace the CSV with genuine machine data for operational deployment.</div>', unsafe_allow_html=True)
 
 if page == "Factory Overview":
-    st.subheader("Factory Overview")
+    st.markdown('<h2 class="section-title">Factory Overview</h2>', unsafe_allow_html=True)
     rf = load_model("Random Forest")
     all_probs = rf["pipeline"].predict_proba(data[rf["feature_columns"]])[:, list(rf["pipeline"].classes_).index(1)] if 1 in rf["pipeline"].classes_ else rf["pipeline"].predict_proba(data[rf["feature_columns"]])[:, -1]
     risk_categories = pd.Series([risk_category(p) for p in all_probs])
@@ -827,12 +1007,12 @@ if page == "Factory Overview":
         for column in ["Temperature C", "Vibration mm/s", "Pressure bar"]:
             fig.add_trace(go.Scatter(x=trend["Month"], y=trend[column], mode="lines+markers", name=column))
         fig.update_layout(title="Average Sensor Trend", height=390, legend=dict(orientation="h"), margin=dict(l=20,r=20,t=60,b=20))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(style_chart(fig), use_container_width=True)
     with right:
         failure_counts = data["Historical Failure"].value_counts().rename(index={0:"Healthy / Low stress", 1:"Historical failure risk"})
         fig = px.pie(values=failure_counts.values, names=failure_counts.index, hole=.58, color_discrete_sequence=["#38bdf8", "#ef4444"])
         fig.update_layout(title="Historical Failure Distribution", height=390, margin=dict(l=20,r=20,t=60,b=20))
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(style_chart(fig), use_container_width=True)
 
     st.caption("A live summary of the records analyzed and the estimated maintenance priority for each machine record.")
 
@@ -849,7 +1029,7 @@ if page == "Factory Overview":
     )
 
 elif page == "Machine Monitoring":
-    st.subheader("Machine Monitoring")
+    st.markdown('<h2 class="section-title">Machine Monitoring</h2>', unsafe_allow_html=True)
     st.caption("Select a machine and inspect its latest sensor readings and historical operating behavior.")
 
     col1, col2, col3 = st.columns(3)
@@ -885,12 +1065,28 @@ elif page == "Machine Monitoring":
     st.markdown("#### Machine History")
     history = filtered[filtered["Machine ID"] == row["Machine ID"]].sort_values("Timestamp")
     sensor = st.selectbox("Sensor", ["Temperature C", "Vibration mm/s", "Pressure bar", "Operating Hours"])
-    fig = px.line(history, x="Timestamp", y=sensor, markers=True, title=f'{sensor} — {row["Machine ID"]}')
-    fig.update_layout(height=380, margin=dict(l=20,r=20,t=60,b=20))
-    st.plotly_chart(fig, use_container_width=True)
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(
+        x=history["Timestamp"],
+        y=history[sensor],
+        mode="lines+markers",
+        name=sensor,
+        line=dict(color="#2563eb", width=3, shape="spline", smoothing=0.8),
+        marker=dict(size=8, color="#ffffff", line=dict(color="#2563eb", width=2)),
+        fill="tozeroy",
+        fillcolor="rgba(37,99,235,0.10)",
+        hovertemplate="<b>%{x|%d %b %Y %H:%M}</b><br>" + sensor + ": %{y:.2f}<extra></extra>",
+    ))
+    fig.update_layout(
+        height=420,
+        title=dict(text=f'{sensor} — {row["Machine ID"]}', x=.03, xanchor="left"),
+        showlegend=False,
+        margin=dict(l=58, r=24, t=62, b=52),
+    )
+    st.plotly_chart(style_chart(fig), use_container_width=True)
 
 elif page == "Data Analytics":
-    st.subheader("Data Analytics")
+    st.markdown('<h2 class="section-title">Data Analytics</h2>', unsafe_allow_html=True)
     st.caption("Explore sensor distributions, machine-type patterns, failure-risk differences, and relationships between operating variables.")
 
     chart_type = st.selectbox("Machine type filter", ["All"] + sorted(data["Machine Type"].astype(str).unique()))
@@ -900,30 +1096,30 @@ elif page == "Data Analytics":
     with c1:
         fig = px.histogram(filtered, x="Temperature C", nbins=35, title="Temperature Distribution", color_discrete_sequence=["#2563eb"])
         fig.update_layout(height=360)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(style_chart(fig), use_container_width=True)
     with c2:
         fig = px.histogram(filtered, x="Vibration mm/s", nbins=35, title="Vibration Distribution", color_discrete_sequence=["#06b6d4"])
         fig.update_layout(height=360)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(style_chart(fig), use_container_width=True)
 
     c3, c4 = st.columns(2)
     with c3:
         fig = px.box(filtered, x="Machine Type", y="Pressure bar", title="Pressure by Machine Type", color="Machine Type")
         fig.update_layout(height=390, showlegend=False)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(style_chart(fig), use_container_width=True)
     with c4:
         fail_by_type = filtered.groupby(["Machine Type", "Historical Failure"]).size().reset_index(name="Records")
         fig = px.bar(fail_by_type, x="Machine Type", y="Records", color="Historical Failure", barmode="group", title="Failure Risk by Machine Type", color_discrete_map={0:"#38bdf8",1:"#ef4444"})
         fig.update_layout(height=390)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(style_chart(fig), use_container_width=True)
 
     corr = filtered[["Temperature C", "Vibration mm/s", "Pressure bar", "Operating Hours", "Historical Failure"]].corr()
     fig = px.imshow(corr, text_auto=".2f", aspect="auto", title="Sensor Correlation Heatmap", color_continuous_scale="RdBu_r", zmin=-1, zmax=1)
     fig.update_layout(height=430)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(style_chart(fig), use_container_width=True)
 
 elif page == "AI Prediction":
-    st.subheader("AI Failure Prediction")
+    st.markdown('<h2 class="section-title">AI Failure Prediction</h2>', unsafe_allow_html=True)
     st.caption("Adjust a machine's operating conditions to estimate a failure-risk category. Use the result for prioritization, not as a guaranteed event prediction.")
     st.markdown(
         '<div class="threshold-row">'
@@ -951,7 +1147,7 @@ elif page == "AI Prediction":
 
     with right:
         st.markdown("#### Estimated Failure Risk")
-        st.plotly_chart(gauge(probability, category), use_container_width=True)
+        st.plotly_chart(style_chart(gauge(probability, category)), use_container_width=True)
         colors = {"Low Risk":"green", "Medium Risk":"orange", "High Risk":"red"}
         st.markdown(f"### :{colors[category]}[{category}]")
         st.caption("Estimated probability, not a guaranteed failure prediction")
@@ -962,7 +1158,7 @@ elif page == "AI Prediction":
         st.write(f"**Recommended action:** {recommendation(category).split('.')[0]}")
 
 elif page == "Model Performance":
-    st.subheader("Model Performance")
+    st.markdown('<h2 class="section-title">Model Performance</h2>', unsafe_allow_html=True)
     st.caption("Compare both classifiers and review how accurately they identify the historical failure-risk class.")
     st.markdown(
         '<div class="detail-grid">'
@@ -980,7 +1176,7 @@ elif page == "Model Performance":
         with c1:
             fig = px.bar(comparison.reset_index().melt(id_vars="index", var_name="Metric", value_name="Score"), x="Metric", y="Score", color="index", barmode="group", title="Model Comparison", text_auto=".3f")
             fig.update_layout(height=400, yaxis_range=[0,1])
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(style_chart(fig), use_container_width=True)
         with c2:
             st.markdown("#### Metric Table")
             st.dataframe(comparison.style.format("{:.3f}"), use_container_width=True)
@@ -1000,7 +1196,7 @@ elif page == "Model Performance":
         cm = np.array(metrics["confusion_matrix"])
         fig = px.imshow(cm, text_auto=True, aspect="auto", title=f"Confusion Matrix — {model_name}", labels={"x":"Predicted", "y":"Actual"}, color_continuous_scale="Blues")
         fig.update_layout(height=390)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(style_chart(fig), use_container_width=True)
 
     best = "Random Forest"
     bundle = load_model(best)
@@ -1011,4 +1207,4 @@ elif page == "Model Performance":
     importance_df = pd.DataFrame({"Feature": names, "Importance": importances}).sort_values("Importance", ascending=True).tail(15)
     fig = px.bar(importance_df, x="Importance", y="Feature", orientation="h", title="Random Forest Feature Importance")
     fig.update_layout(height=420)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(style_chart(fig), use_container_width=True)
